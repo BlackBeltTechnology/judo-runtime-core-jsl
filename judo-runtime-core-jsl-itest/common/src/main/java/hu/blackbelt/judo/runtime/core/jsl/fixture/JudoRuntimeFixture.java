@@ -165,6 +165,8 @@ public class JudoRuntimeFixture {
         init.execute(datasource.getDataSource());
 
         judoDefaultModuleBuilder = JudoDefaultModule.builder()
+                // the results do not depend on the time zone of the developer
+                .platformZoneId("UTC")
                 .judoModelLoader(modelHolder);
 
     }
