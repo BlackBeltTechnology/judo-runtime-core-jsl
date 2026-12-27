@@ -36,6 +36,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.UUID;
@@ -68,16 +69,16 @@ public class MappedTransferOptimisticLockTest {
     })
     void testSimpleOptimisticLockOnTransfer() {
 
-        final LocalDateTime ts1 = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
+        final LocalDateTime ts1 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         TransferPerson p1 = transferTransferPersonDao.create(TransferPersonForCreate.builder().withName("Gipsz Jakab").build());
-        final LocalDateTime ts2 = LocalDateTime.now();
+        final LocalDateTime ts2 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         final LocalDateTime createdTs1 = getCreatedTimestamp(p1);
         assertEquals(1, getVersion(p1));
         assertTrue((ts1.isBefore(createdTs1) || ts1.isEqual(createdTs1)) && (ts2.isAfter(createdTs1) || ts2.isEqual(createdTs1)));
 
         p1.setName("Teszt Elek");
         TransferPerson p2 = transferTransferPersonDao.update(p1);
-        final LocalDateTime ts3 = LocalDateTime.now();
+        final LocalDateTime ts3 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         final LocalDateTime updatedTs2 = getUpdateTimestamp(p2);
         assertEquals(2, getVersion(p2));
         assertEquals("Teszt Elek", p2.getName().orElseThrow());
@@ -85,7 +86,7 @@ public class MappedTransferOptimisticLockTest {
 
         p2.setName("Gipsz Jakab");
         TransferPerson p3 = transferTransferPersonDao.update(p2);
-        final LocalDateTime ts4 = LocalDateTime.now();
+        final LocalDateTime ts4 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         final LocalDateTime updatedTs3 = getUpdateTimestamp(p3);
         assertEquals(3, getVersion(p3));
         assertEquals("Gipsz Jakab", p3.getName().orElseThrow());
@@ -126,7 +127,7 @@ public class MappedTransferOptimisticLockTest {
         TransferStudent p2 = transferStudentDao.create(TransferStudentForCreate.builder().withName("Teszt Elek").withSection("9/C").build());
         assertEquals(1, getVersion(p2));
 
-        final LocalDateTime ts1 = LocalDateTime.now();
+        final LocalDateTime ts1 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
 
         p1.setName("Jakab Gipsz");
         transferStudentDao.update(p1);
@@ -134,7 +135,7 @@ public class MappedTransferOptimisticLockTest {
         p2.setName("Elek Teszt");
         transferTransferPersonDao.update(p2.adaptTo(TransferPerson.class));
 
-        final LocalDateTime ts2 = LocalDateTime.now();
+        final LocalDateTime ts2 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
 
         TransferStudent p1UpdatedAsTransferStudent = transferStudentDao.getById(p1.identifier()).orElseThrow();
         TransferPerson p1UpdatedAsTransferPerson = transferTransferPersonDao.getById(p1.identifier().getIdentifier()).orElseThrow();
