@@ -36,6 +36,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.UUID;
@@ -66,16 +67,16 @@ public class OptimisticLockTest {
     })
     void testSimpleOptimisticLock() {
 
-        final LocalDateTime ts1 = LocalDateTime.now().truncatedTo(ChronoUnit.MICROS);
+        final LocalDateTime ts1 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         Person p1 = personDao.create(PersonForCreate.builder().withName("Gipsz Jakab").build());
-        final LocalDateTime ts2 = LocalDateTime.now();
+        final LocalDateTime ts2 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         final LocalDateTime createdTs1 = getCreatedTimestamp(p1);
         assertEquals(1, getVersion(p1));
         assertTrue((ts1.isBefore(createdTs1) || ts1.isEqual(createdTs1)) && (ts2.isAfter(createdTs1) || ts2.isEqual(createdTs1)));
 
         p1.setName("Teszt Elek");
         Person p2 = personDao.update(p1);
-        final LocalDateTime ts3 = LocalDateTime.now();
+        final LocalDateTime ts3 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         final LocalDateTime updatedTs2 = getUpdateTimestamp(p2);
         assertEquals(2, getVersion(p2));
         assertEquals("Teszt Elek", p2.getName().orElseThrow());
@@ -83,7 +84,7 @@ public class OptimisticLockTest {
 
         p2.setName("Gipsz Jakab");
         Person p3 = personDao.update(p2);
-        final LocalDateTime ts4 = LocalDateTime.now();
+        final LocalDateTime ts4 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
         final LocalDateTime updatedTs3 = getUpdateTimestamp(p3);
         assertEquals(3, getVersion(p3));
         assertEquals("Gipsz Jakab", p3.getName().orElseThrow());
@@ -122,7 +123,7 @@ public class OptimisticLockTest {
         Student p2 = studentDao.create(StudentForCreate.builder().withName("Teszt Elek").withSection("9/C").build());
         assertEquals(1, getVersion(p2));
 
-        final LocalDateTime ts1 = LocalDateTime.now();
+        final LocalDateTime ts1 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
 
         p1.setName("Jakab Gipsz");
         studentDao.update(p1);
@@ -130,7 +131,7 @@ public class OptimisticLockTest {
         p2.setName("Elek Teszt");
         personDao.update(p2.adaptTo(Person.class));
 
-        final LocalDateTime ts2 = LocalDateTime.now();
+        final LocalDateTime ts2 = LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS);
 
         Student p1UpdatedAsStudent = studentDao.getById(p1.identifier()).orElseThrow();
         Person p1UpdatedAsPerson = personDao.getById(p1.identifier().getIdentifier()).orElseThrow();
