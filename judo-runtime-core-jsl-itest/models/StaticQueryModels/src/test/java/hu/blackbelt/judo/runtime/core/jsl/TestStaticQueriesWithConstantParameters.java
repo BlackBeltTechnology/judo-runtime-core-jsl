@@ -245,7 +245,7 @@ public class TestStaticQueriesWithConstantParameters {
     void testStaticQueryWithConstantParameters() {
         MyEntity e1 = myEntityDao.create(MyEntityForCreate.builder().build());
         assertTrue(e1.getFfCreated().isPresent());
-        assertTrue(LocalDateTime.now().minusSeconds(2).isBefore(e1.getFfCreated().orElseThrow()));
+        assertTrue(LocalDateTime.now(ZoneOffset.UTC).minusSeconds(2).isBefore(e1.getFfCreated().orElseThrow()));
         assertTrue(e1.getFfBool().isEmpty());
         assertTrue(e1.getFfDate().isEmpty());
         assertTrue(e1.getFfTime().isEmpty());
@@ -269,7 +269,7 @@ public class TestStaticQueriesWithConstantParameters {
         Snapshot1 s11 = snapshot1Dao.create(Snapshot1ForCreate.builder().build());
 
         assertTrue(s11.getCreated().isPresent());
-        assertTrue(LocalDateTime.now().minusSeconds(2).isBefore(s11.getCreated().orElseThrow()));
+        assertTrue(LocalDateTime.now(ZoneOffset.UTC).minusSeconds(2).isBefore(s11.getCreated().orElseThrow()));
         assertTrue(s11.getFfBool().isEmpty());
         assertTrue(s11.getFfDate().isEmpty());
         assertTrue(s11.getFfTime().isEmpty());
@@ -282,7 +282,7 @@ public class TestStaticQueriesWithConstantParameters {
         Snapshot2 s21 = snapshot2Dao.create(Snapshot2ForCreate.builder().build());
 
         assertTrue(s21.getCreated().isPresent());
-        assertTrue(LocalDateTime.now().minusSeconds(2).isBefore(s21.getCreated().orElseThrow()));
+        assertTrue(LocalDateTime.now(ZoneOffset.UTC).minusSeconds(2).isBefore(s21.getCreated().orElseThrow()));
         assertTrue(s21.getFfBool().isEmpty());
         assertTrue(s21.getFfDate().isEmpty());
         assertTrue(s21.getFfTime().isEmpty());
@@ -307,7 +307,7 @@ public class TestStaticQueriesWithConstantParameters {
         Snapshot1 s12 = snapshot1Dao.create(Snapshot1ForCreate.builder().build());
 
         assertTrue(s12.getCreated().isPresent());
-        assertTrue(LocalDateTime.now().minusSeconds(2).isBefore(s12.getCreated().orElseThrow()));
+        assertTrue(LocalDateTime.now(ZoneOffset.UTC).minusSeconds(2).isBefore(s12.getCreated().orElseThrow()));
         assertTrue(s12.getFfBool().isPresent());
         assertTrue(s12.getFfBool().orElseThrow());
         assertTrue(s12.getFfDate().isPresent());
@@ -395,7 +395,7 @@ public class TestStaticQueriesWithConstantParameters {
         Serializable lastAddedEntity = lastAddedMyEntityDao.selectOne().map(e -> e.identifier().getIdentifier()).orElseThrow();
 
         assertTrue(s12FromDatabse.getCreated().isPresent());
-        assertTrue(LocalDateTime.now().minusSeconds(2).isBefore(s12FromDatabse.getCreated().orElseThrow()));
+        assertTrue(LocalDateTime.now(ZoneOffset.UTC).minusSeconds(2).isBefore(s12FromDatabse.getCreated().orElseThrow()));
         assertTrue(s12FromDatabse.getFfBool().isPresent());
         assertTrue(s12FromDatabse.getFfBool().orElseThrow());
         assertTrue(s12FromDatabse.getFfDate().isPresent());
