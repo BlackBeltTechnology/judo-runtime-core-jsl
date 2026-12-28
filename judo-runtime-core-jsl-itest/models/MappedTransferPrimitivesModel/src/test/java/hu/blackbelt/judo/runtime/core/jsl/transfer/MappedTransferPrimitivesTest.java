@@ -49,6 +49,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -916,8 +917,8 @@ public class MappedTransferPrimitivesTest {
         assertEquals(Optional.of("true"), transferWithPrimitiveDefaultExpressions.getStringAttr());
         assertEquals(Optional.of("+36 (30) 123 1234"), transferWithPrimitiveDefaultExpressions.getRegexAttr());
         assertEquals(Optional.of(true), transferWithPrimitiveDefaultExpressions.getBoolAttr());
-        assertEquals(Optional.of(LocalDate.now()), transferWithPrimitiveDefaultExpressions.getDateAttr());
-        assertEquals(OffsetDateTime.now().toString().substring(1, 10),
+        assertEquals(Optional.of(LocalDate.now(ZoneOffset.UTC)), transferWithPrimitiveDefaultExpressions.getDateAttr());
+        assertEquals(OffsetDateTime.now(ZoneOffset.UTC).toString().substring(1, 10),
                 transferWithPrimitiveDefaultExpressions.getTimestampAttr().get().toString().substring(1, 10)); //use constant value
         assertEquals(Optional.of(LocalTime.parse("23:59:59")), transferWithPrimitiveDefaultExpressions.getTimeAttr());
     }
