@@ -160,7 +160,7 @@ public class TestStaticQueriesWithDefaultValues {
 
         MyEntity e3 = myEntityDao.create(MyEntityForCreate.builder()
                 .withFldBool(false)
-                .withFldDate(LocalDate.now())
+                .withFldDate(LocalDate.now(ZoneOffset.UTC))
                 .withFldTime(LocalTime.parse("15:15:01"))
                 .withFldTimestamp(OffsetDateTime.parse("2020-01-01T01:11:13+01:00").atZoneSameInstant(ZoneOffset.UTC).toLocalDateTime())
                 .withFldLong(12345678999L)
