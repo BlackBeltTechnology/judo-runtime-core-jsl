@@ -69,6 +69,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 
@@ -494,8 +495,8 @@ public class PrimitivesTest {
         assertEquals(Optional.of("true"), entityWithDefaultExpressions.getStringAttr());
         assertEquals(Optional.of("+36 (30) 123 1234"), entityWithDefaultExpressions.getRegexAttr());
         assertEquals(Optional.of(true), entityWithDefaultExpressions.getBoolAttr());
-        assertEquals(Optional.of(LocalDate.now()), entityWithDefaultExpressions.getDateAttr());
-        assertEquals(OffsetDateTime.now().toString().substring(1, 10),
+        assertEquals(Optional.of(LocalDate.now(ZoneOffset.UTC)), entityWithDefaultExpressions.getDateAttr());
+        assertEquals(OffsetDateTime.now(ZoneOffset.UTC).toString().substring(1, 10),
         entityWithDefaultExpressions.getTimestampAttr().get().toString().substring(1, 10));
         assertEquals(Optional.of(LocalTime.parse("23:59:59")), entityWithDefaultExpressions.getTimeAttr());
     }
