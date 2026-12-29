@@ -114,6 +114,18 @@ public class EnvironmentVariables extends SingularTestResource implements NameVa
     }
 
     /**
+     * <em>Mutable remover:</em> removes the environment variable from the stored environment variables
+     * and removes it from the environment too if currently active.
+     * @param name name of variable to remove
+     * @return this for fluent calling
+     */
+    @Override
+    public EnvironmentVariables remove(String name) {
+        variables.remove(name);
+        return this;
+    }
+
+    /**
      * Return a copy of all the variables set for testing
      * @return a copy of the map
      */

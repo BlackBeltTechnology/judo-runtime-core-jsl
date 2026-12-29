@@ -166,7 +166,7 @@ Dependabot configuration lives beside the CI workflow under `.github/`.
 
 Core: Java 21; Eclipse EMF (Eclipse Platform Dependencies 4.22) as the metamodel
 framework; Google Guice 6.0 for the test runtime; Spring Boot 3.5.0 / Spring
-Framework 6.2.7 for the Spring module; Lombok 1.18.34; OSGi packaging via
+Framework 6.2.7 for the Spring module; Lombok 1.18.48; OSGi packaging via
 `maven-bundle-plugin` 5.1.8.
 
 JUDO ecosystem: `judo-tatami-jsl` (JSL→PSM workflow), `judo-runtime-core` (the
@@ -175,7 +175,7 @@ generation from PSM), `judo-meta-psm` (PSM metamodel), `judo-requirement-report`
 (requirement annotation processing).
 
 Build and quality: Maven 3.9.4 with wrapper; Surefire 3.5.1; JUnit Jupiter
-5.9.1; Hamcrest 3.0; Mockito 5.18.0; TestContainers 1.21.1; JaCoCo 0.8.12;
+5.9.1; Hamcrest 3.0; Mockito 5.25.0; TestContainers 1.21.1; JaCoCo 0.8.16;
 SonarQube; Liquibase.
 
 Databases: HSQLDB in-memory for fast tests; PostgreSQL 42.4.1 through
