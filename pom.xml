@@ -44,11 +44,11 @@
             javax.resource;version="[1.6,2)"
         </osgi-transaction-import>
 
-        <judo-tatami-jsl-version>1.1.4.20261231_102130_25c9aa3f_develop</judo-tatami-jsl-version>
-        <judo-runtime-core-version>1.0.6.20261231_101501_d9eeb803_develop</judo-runtime-core-version>
-        <judo-psm-generator-sdk-core-version>1.0.0.20261231_100200_d6bec8b4_develop</judo-psm-generator-sdk-core-version>
+        <judo-tatami-jsl-version>1.1.4.20261231_225505_9f10af3b_develop</judo-tatami-jsl-version>
+        <judo-runtime-core-version>2.0.0.20261231_224742_94033a35_develop</judo-runtime-core-version>
+        <judo-psm-generator-sdk-core-version>1.0.0.20261231_223335_39acd835_develop</judo-psm-generator-sdk-core-version>
 
-        <judo-meta-psm-version>1.3.0.20261231_095837_99ee666b_develop</judo-meta-psm-version>
+        <judo-meta-psm-version>1.3.0.20261231_222908_8c85dc39_develop</judo-meta-psm-version>
 
         <!-- Code Quality-->
         <sonar-maven-plugin-version>3.9.1.2184</sonar-maven-plugin-version>
